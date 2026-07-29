@@ -1,18 +1,24 @@
 # IELTS Vocabulary Database — 100 Words
 <!-- format-version: 1 | words: 100 | topics: 10 | updated: 2026-07-29 -->
 
-**Companion website:** `index.html` (same folder) renders this database as an interactive
-learning app with flashcards, quizzes, search, and spaced-repetition review.
+**Companion website:** `index.html` (same folder) renders the interactive learning app.
+The website now loads its maintainable database from `data/vocabulary.js`.
 
 ---
 
 ## How to edit this file (instructions for humans and future AI sessions)
 
-This file is the single source of truth for the vocabulary data. `index.html` parses this
-exact format, so follow the rules below and the website will pick up changes with **no code
-edits needed**. Everything outside `## Topic:` blocks (including this whole section) is
-ignored by the parser, as are `---` separator lines. The format examples below are indented
-by four spaces so the parser skips them — real entries must start at the beginning of a line.
+This Markdown file is kept as a readable reference/source list. For the website, edit
+`data/vocabulary.js`: copy one existing entry object inside a topic's `entries` array and
+change its fields. Each vocabulary entry in the website database supports illustration and
+audio fields:
+
+    imageUrl: "<image URL>"
+    imageAlt: "<short image description>"
+    audioUrl: "<optional mp3 URL; leave empty to use browser voice>"
+
+After editing `data/vocabulary.js`, refresh `index.html`; there is no embedded data block
+inside `index.html` anymore.
 
 ### Data format contract
 
@@ -44,13 +50,9 @@ A **word entry** is a level-3 heading followed by exactly six required fields, i
    dictionary URL (Cambridge `dictionary.cambridge.org/dictionary/english/<word>` or Oxford
    `oxfordlearnersdictionaries.com/definition/english/<word>`) — check it resolves.
 5. Keep one word per `###` heading; no blank fields; keep the six fields in the order shown.
-6. **Keeping the website in sync:** `index.html` first tries `fetch('vocabulary.md')`, which
-   works when the folder is served over HTTP (e.g. `python -m http.server`). When the page is
-   opened directly from disk (`file://`), browsers block that fetch and the site falls back to
-   the embedded copy of this file inside `index.html` — the
-   `<script type="text/markdown" id="vocab-md">` block. After editing this file, paste the
-   updated full content into that block too (it is a verbatim copy of everything below,
-   header included).
+6. **Keeping the website in sync:** edit `data/vocabulary.js` directly for website changes.
+   `index.html` loads that file with `<script src="data/vocabulary.js"></script>`, so it also
+   works when opened directly from disk.
 
 ### Sources consulted for word selection
 
